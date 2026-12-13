@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ah Bueno Pichangas</title>
+<meta name="theme-color" content="#11142a">
+<style>
+html,body{margin:0;height:100%;background:#11142a;color:#f3ead2;font:16px/1.4 system-ui,-apple-system,sans-serif}
+.load{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+.ball{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;border:4px solid #f2b632;border-top-color:transparent;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+a{color:#f2b632}
+</style>
+</head>
+<body>
+<div class="load" id="m"><div><div class="ball"></div>Cargando la revista de la pichanga…</div></div>
+<script>
+(function(){
+  var APP='https://script.google.com/macros/s/AKfycbzdQocELEOlswgbWlxYBpxFzh1W8_YsgW3gVZahwOmL72r7N8IDWvZEF7GeZsICRjS2tw/exec';
+  var q=location.search?'&'+location.search.slice(1):'';
+  function fallo(){document.getElementById('m').innerHTML='<div>No se pudo cargar la revista.<br><br><a href="javascript:location.reload()">Intentar de nuevo</a></div>';}
+  fetch(APP+'?formato=html'+q,{credentials:'omit',cache:'no-store'})
+    .then(function(r){if(!r.ok)throw 0;return r.text();})
+    .then(function(h){if(h.indexOf('<html')<0&&h.indexOf('<body')<0)throw 0;document.open();document.write(h);document.close();})
+    .catch(fallo);
+})();
+</script>
+</body>
+</html>

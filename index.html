@@ -3,26 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ah Bueno Pichangas</title>
+<title>La Gaceta de Ah Bueno</title>
 <meta name="theme-color" content="#11142a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-256.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ah Bueno">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
 <style>
 html,body{margin:0;height:100%;background:#11142a;color:#f3ead2;font:16px/1.4 system-ui,-apple-system,sans-serif}
 .load{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-.ball{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;border:4px solid #f2b632;border-top-color:transparent;animation:g 1s linear infinite}
-@keyframes g{to{transform:rotate(360deg)}}
+.logo{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;display:block;animation:lat 1.6s ease-in-out infinite;box-shadow:0 0 0 4px #f2b63233}
+@keyframes lat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+h1{font:800 22px/1.15 Georgia,serif;margin:0 0 4px;letter-spacing:.5px}
+.sub{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f2b632;margin-bottom:22px}
+.bar{width:220px;height:6px;border-radius:6px;background:#ffffff1a;margin:0 auto 14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b632,#ffd977);border-radius:6px;transition:width .4s ease}
+.frase{min-height:22px;font-size:14px;color:#cfc6ad;transition:opacity .3s}
+.ball{font-size:26px;display:inline-block;animation:bote .7s ease-in infinite alternate;margin-top:18px}
+@keyframes bote{from{transform:translateY(0)}to{transform:translateY(-14px) rotate(180deg)}}
 a{color:#f2b632}
 </style>
 </head>
 <body>
-<div class="load" id="m"><div><div class="ball"></div>Cargando la revista de la pichanga…</div></div>
+<div class="load" id="m"><div>
+  <img class="logo" src="icon-256.png" alt="">
+  <h1>La Gaceta de Ah Bueno</h1>
+  <div class="sub">Temporada 2026</div>
+  <div class="bar"><i id="b"></i></div>
+  <div class="frase" id="f">Abriendo el camerino…</div>
+  <div class="ball">⚽</div>
+</div></div>
 <script>
 (function(){
   var APP='https://script.google.com/macros/s/AKfycbzdQocELEOlswgbWlxYBpxFzh1W8_YsgW3gVZahwOmL72r7N8IDWvZEF7GeZsICRjS2tw/exec';
   var q=location.search?'&'+location.search.slice(1):'';
-  function fallo(){document.getElementById('m').innerHTML='<div>No se pudo cargar la revista.<br><br><a href="javascript:location.reload()">Intentar de nuevo</a></div>';}
+  var F=['Abriendo el camerino…','Inflando la pelota…','Buscando a Pepe, que llegó tarde…','Contando los goles de Mono5…','Revisando el VAR de la canchita…','Calentando a Lucho (10 pulmones)…','Imprimiendo la Gaceta…','Pidiendo la cancha del Cuartel Bolívar…','Ya casi, no te vayas al arco vacío…'];
+  var i=0,p=0,fe=document.getElementById('f'),be=document.getElementById('b');
+  var tf=setInterval(function(){i=(i+1)%F.length;fe.style.opacity=0;setTimeout(function(){fe.textContent=F[i];fe.style.opacity=1;},300);},1800);
+  var tb=setInterval(function(){p+=(92-p)*0.12;be.style.width=p+'%';},300);
+  var lento=setTimeout(function(){fe.textContent='La señal está lenta, aguanta un toque…';},15000);
+  function parar(){clearInterval(tf);clearInterval(tb);clearTimeout(lento);}
+  function fallo(){parar();document.getElementById('m').innerHTML='<div>No se pudo cargar la revista.<br><br><a href="javascript:location.reload()">Intentar de nuevo</a></div>';}
   fetch(APP+'?formato=html'+q,{credentials:'omit',cache:'no-store'})
     .then(function(r){if(!r.ok)throw 0;return r.text();})
-    .then(function(h){if(h.indexOf('<html')<0&&h.indexOf('<body')<0)throw 0;document.open();document.write(h);document.close();})
+    .then(function(h){if(h.indexOf('<html')<0&&h.indexOf('<body')<0)throw 0;parar();be.style.width='100%';setTimeout(function(){document.open();document.write(h);document.close();},150);})
     .catch(fallo);
 })();
 </script>
